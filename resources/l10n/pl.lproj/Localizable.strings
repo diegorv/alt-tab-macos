@@ -30,12 +30,15 @@
 "All Windows" = "Wszystkie okna";
 "Allowed" = "Dozwolone";
 "Alphabetical Order" = "Kolejność alfabetyczna";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab nie mógł uzyskać dostępu do klawiatury lub myszy. Możesz spróbować ponownie lub zamknąć AltTab.";
+"AltTab couldn’t start." = "Nie udało się uruchomić AltTab.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab uległ awarii podczas ostatniego użycia. Wysłanie raportu awarii pomoże naprawić problem";
 "AltTab is ready" = "AltTab jest gotowy";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab działa bez uprawnień do Nagrywania ekranu. %@ nie będą wyświetlane.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "Plik ustawień AltTab jest dowiązaniem symbolicznym. macOS nie obsługuje dowiązań symbolicznych dla ustawień. Użyj tutaj prawidłowego pliku zamiast dowiązania symbolicznego:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "Plik ustawień AltTab nie jest zapisywalny dla Twojego konta. Popraw właściciela i uprawnienia pliku tutaj:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro nadal jest dostępny";
 "AltTab requires some permissions" = "AltTab potrzebuje kilku uprawnień";
 "AltTab requires this permission to focus windows for you." = "AltTab potrzebuje tego uprawnienia, aby przenosić okna na pierwszy plan.";
 "AltTab requires this permission to show you pictures of each window." = "AltTab potrzebuje tego uprawnienia, aby pokazać obraz każdego okna.";
@@ -87,6 +90,7 @@
 "Crash reports policy" = "Zasady raportów awarii";
 "Create GitHub issue" = "Utwórz zgłoszenie na GitHub";
 "Cursor follows focus" = "Kursor podąża za aktywnym oknem";
+"Custom App Order" = "Własna kolejność aplikacji";
 "Customize more…" = "Dostosuj więcej…";
 "Dark" = "Ciemny";
 "Dark Mode, live preview, window controls, trackpad gestures, and more" = "Tryb ciemny, podgląd na żywo, przyciski okna, gesty na Gładziku i więcej";
@@ -109,6 +113,7 @@
 "During your trial" = "Podczas okresu próbnego";
 "e.g. com.example.app" = "np. com.example.app";
 "e.g. Debug" = "np. Debug";
+"Edit App Order" = "Edytuj kolejność aplikacji";
 "End" = "Koniec";
 "Enjoy!" = "Miłego korzystania!";
 "Enter license key" = "Wprowadź klucz licencyjny";
@@ -189,6 +194,7 @@
 "No Window" = "Brak okna";
 "Non-active apps" = "Nieaktywne aplikacje";
 "Non-visible Spaces" = "Niewidoczne Przestrzenie";
+"Not now" = "Nie teraz";
 "Notes" = "Notatki";
 "Notes — List" = "Notatki — Lista";
 "OK" = "OK";
@@ -238,6 +244,7 @@
 "Screen showing AltTab" = "Ekran z AltTab";
 "Search" = "Wyszukiwanie";
 "Search — find a window by typing" = "Wyszukiwanie — znajdź okno, wpisując tekst";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "Wyszukiwanie, dodatkowe skróty i ikony aplikacji są dostępne za jednorazową opłatą.";
 "Searches started during your trial: %@" = "Wyszukiwania rozpoczęte podczas okresu próbnego: %@";
 "See your windows in a compact list" = "Wyświetl okna na zwartej liście";
 "Select next window" = "Zaznacz następne okno";
@@ -309,6 +316,7 @@
 "Trip checklist" = "Lista na wyjazd";
 "Trip list" = "Bagaż";
 "Try a different window style" = "Wypróbuj inny styl okien";
+"Try again" = "Spróbuj ponownie";
 "Try all four Pro features." = "Wypróbuj wszystkie cztery funkcje Pro.";
 "Try it right now" = "Wypróbuj teraz";
 "Unassign existing shortcut and continue" = "Usuń przypisanie istniejącego skrótu i kontynuuj";
@@ -347,6 +355,7 @@
 "Window Title" = "Tytuł okna";
 "Window title contains" = "Tytuł okna zawiera";
 "Window title does not contain" = "Tytuł okna nie zawiera";
+"Windows of these apps come first, in this order. Other apps follow, most recently focused first. Every shortcut set to %@ uses this list." = "Okna tych aplikacji są wyświetlane jako pierwsze, w tej kolejności. Pozostałe aplikacje są wyświetlane po nich, najpierw ostatnio aktywne. Każdy skrót z ustawieniem „%@” używa tej listy.";
 "Windows under the cursor" = "Okna pod kursorem";
 "Windows will show as app icons" = "Okna będą wyświetlane jako ikony aplikacji";
 "With Pro" = "Z Pro";
@@ -357,20 +366,8 @@
 "You may need to disable some conflicting system gestures" = "Możesz musieć wyłączyć niektóre sprzeczne gesty systemowe";
 "You reached for AltTab Pro this week" = "W tym tygodniu sięgnąłeś po AltTab Pro";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "Używasz wersji v%1$@. Dostępna jest v%2$@. Błąd, który widzisz, może być już naprawiony — uaktualnij najpierw i sprawdź przed zgłoszeniem.";
+"You've used AltTab %@ times over the last %d months." = "Liczba użyć AltTab w ostatnich %2$d mies.: %1$@.";
 "Your AltTab Pro trial has ended" = "Okres próbny AltTab Pro dobiegł końca";
 "Your feedback will be submitted as a public GitHub issue." = "Twoja opinia zostanie wysłana jako publiczne zgłoszenie na GitHub.";
 "Your Pro trial starts when AltTab is ready" = "Okres próbny Pro rozpocznie się, gdy AltTab będzie gotowy";
 "Your settings reset every time AltTab restarts." = "Twoje ustawienia są resetowane przy każdym ponownym uruchomieniu AltTab.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "Nie udało się uruchomić AltTab.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab nie mógł uzyskać dostępu do klawiatury lub myszy. Możesz spróbować ponownie lub zamknąć AltTab.";
-
-/* Startup recovery */
-"Try again" = "Spróbuj ponownie";
-"AltTab Pro is still here" = "AltTab Pro nadal jest dostępny";
-"Not now" = "Nie teraz";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "Wyszukiwanie, dodatkowe skróty i ikony aplikacji są dostępne za jednorazową opłatą.";
-"You've used AltTab %@ times over the last %d months." = "Liczba użyć AltTab w ostatnich %2$d mies.: %1$@.";

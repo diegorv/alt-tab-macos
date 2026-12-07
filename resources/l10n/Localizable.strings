@@ -275,6 +275,9 @@
 "Cursor follows focus" = "Cursor follows focus";
 
 /* No comment provided by engineer. */
+"Custom App Order" = "Custom App Order";
+
+/* No comment provided by engineer. */
 "Customize more…" = "Customize more…";
 
 /* No comment provided by engineer. */
@@ -339,6 +342,9 @@
 
 /* No comment provided by engineer. */
 "e.g. Debug" = "e.g. Debug";
+
+/* No comment provided by engineer. */
+"Edit App Order" = "Edit App Order";
 
 /* No comment provided by engineer. */
 "End" = "End";
@@ -1063,6 +1069,9 @@
 
 /* No comment provided by engineer. */
 "Window title does not contain" = "Window title does not contain";
+
+/* %@ is the name of a window order, e.g. Custom App Order */
+"Windows of these apps come first, in this order. Other apps follow, most recently focused first. Every shortcut set to %@ uses this list." = "Windows of these apps come first, in this order. Other apps follow, most recently focused first. Every shortcut set to %@ uses this list.";
 
 /* No comment provided by engineer. */
 "Windows under the cursor" = "Windows under the cursor";

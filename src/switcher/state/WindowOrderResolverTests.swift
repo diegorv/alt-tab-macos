@@ -6,19 +6,20 @@ import XCTest
 /// in, `Bool` out.
 ///
 /// Groups: A search ranking · B show-at-the-end buckets · C recentlyFocused · D recentlyCreated ·
-/// E alphabetical · F space · G tiebreak/symmetry.
+/// E alphabetical · F space · G tiebreak/symmetry · H custom app order.
 final class WindowOrderResolverTests: XCTestCase {
 
     private func w(searchMatches: Bool = false, searchRelevance: Double = 0,
                    isWindowlessApp: Bool = false, isHidden: Bool = false, isMinimized: Bool = false,
                    isOnAllSpaces: Bool = false, spaceIndexes: [Int] = [],
                    lastFocusOrder: Int = 0, creationOrder: Int = 0,
-                   appName: String = "App", windowTitle: String = "Title") -> OrderWindow {
+                   appName: String = "App", windowTitle: String = "Title",
+                   bundleId: String? = nil) -> OrderWindow {
         let state = WindowState(id: "w", isPhantom: false, isWindowlessApp: isWindowlessApp,
                                 isFullscreen: false, isMinimized: isMinimized, isTabbed: false,
                                 isOnAllSpaces: isOnAllSpaces, spaceIds: [], spaceIndexes: spaceIndexes,
                                 lastFocusOrder: lastFocusOrder, creationOrder: creationOrder, title: windowTitle)
-        let app = ApplicationState(pid: 0, bundleIdentifier: nil, localizedName: appName, isHidden: isHidden)
+        let app = ApplicationState(pid: 0, bundleIdentifier: bundleId, localizedName: appName, isHidden: isHidden)
         return OrderWindow(state: state, app: app, searchMatches: searchMatches, searchRelevance: searchRelevance)
     }
 
@@ -155,6 +156,65 @@ final class WindowOrderResolverTests: XCTestCase {
     func testEqualWindowsAreNotOrderedBeforeEachOther() {
         let a = w(lastFocusOrder: 3)
         XCTAssertFalse(WindowOrderResolver.isOrderedBefore(a, a, sortType: .recentlyFocused))
+    }
+
+    // MARK: - H. Custom app order
+
+    private func customBefore(_ a: OrderWindow, _ b: OrderWindow, _ list: [String]) -> Bool {
+        WindowOrderResolver.isOrderedBefore(a, b, sortType: .customAppOrder,
+                                            appRanks: WindowOrderResolver.appRanks(list))
+    }
+
+    func testCustomAppOrderFollowsListOrder() {
+        let a = w(lastFocusOrder: 0, bundleId: "com.a")
+        let b = w(lastFocusOrder: 5, bundleId: "com.b")
+        XCTAssertTrue(customBefore(b, a, ["com.b", "com.a"]))
+        XCTAssertFalse(customBefore(a, b, ["com.b", "com.a"]))
+    }
+
+    func testCustomAppOrderListedAppBeforeUnlistedApp() {
+        let listed = w(lastFocusOrder: 5, bundleId: "com.a")
+        let unlisted = w(lastFocusOrder: 0, bundleId: "com.z")
+        let noBundleId = w(lastFocusOrder: 0)
+        XCTAssertTrue(customBefore(listed, unlisted, ["com.a"]))
+        XCTAssertFalse(customBefore(unlisted, listed, ["com.a"]))
+        XCTAssertTrue(customBefore(listed, noBundleId, ["com.a"]))
+        XCTAssertFalse(customBefore(noBundleId, listed, ["com.a"]))
+    }
+
+    func testCustomAppOrderSameRankFallsBackToLastFocusOrder() {
+        let recentSameApp = w(lastFocusOrder: 0, appName: "Same", windowTitle: "Zzz", bundleId: "com.a")
+        let olderSameApp = w(lastFocusOrder: 1, appName: "Same", windowTitle: "Aaa", bundleId: "com.a")
+        XCTAssertTrue(customBefore(recentSameApp, olderSameApp, ["com.a"]))
+        XCTAssertFalse(customBefore(olderSameApp, recentSameApp, ["com.a"]))
+        let recentUnlisted = w(lastFocusOrder: 0, appName: "Zzz", windowTitle: "Zzz", bundleId: "com.z")
+        let olderUnlisted = w(lastFocusOrder: 1, appName: "Aaa", windowTitle: "Aaa", bundleId: "com.y")
+        XCTAssertTrue(customBefore(recentUnlisted, olderUnlisted, ["com.a"]))
+        XCTAssertFalse(customBefore(olderUnlisted, recentUnlisted, ["com.a"]))
+    }
+
+    func testCustomAppOrderRepeatedIdKeepsFirstPosition() {
+        XCTAssertTrue(customBefore(w(lastFocusOrder: 5, bundleId: "com.a"),
+                                   w(lastFocusOrder: 0, bundleId: "com.b"), ["com.a", "com.b", "com.a"]))
+    }
+
+    func testCustomAppOrderBucketsDecideBeforeList() {
+        let listedMinimized = w(isMinimized: true, lastFocusOrder: 0, bundleId: "com.a")
+        let unlisted = w(lastFocusOrder: 1, bundleId: "com.z")
+        let ranks = WindowOrderResolver.appRanks(["com.a"])
+        XCTAssertTrue(WindowOrderResolver.isOrderedBefore(unlisted, listedMinimized, minimizedAtEnd: true,
+                                                          sortType: .customAppOrder, appRanks: ranks))
+        XCTAssertFalse(WindowOrderResolver.isOrderedBefore(listedMinimized, unlisted, minimizedAtEnd: true,
+                                                           sortType: .customAppOrder, appRanks: ranks))
+    }
+
+    func testCustomAppRanksIgnoredByOtherOrders() {
+        let a = w(spaceIndexes: [2], lastFocusOrder: 5, creationOrder: 0, appName: "Bbb", bundleId: "com.a")
+        let b = w(spaceIndexes: [1], lastFocusOrder: 0, creationOrder: 5, appName: "Aaa", bundleId: "com.b")
+        let ranks = WindowOrderResolver.appRanks(["com.a", "com.b"])
+        for sortType in [OrderSortType.recentlyFocused, .recentlyCreated, .alphabetical, .space] {
+            XCTAssertFalse(WindowOrderResolver.isOrderedBefore(a, b, sortType: sortType, appRanks: ranks))
+        }
     }
 }
 

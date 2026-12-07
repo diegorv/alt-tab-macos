@@ -30,12 +30,15 @@
 "All Windows" = "Tüm Pencereler";
 "Allowed" = "İzin verildi";
 "Alphabetical Order" = "Alfabetik sıra";
+"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab klavyeye veya fareye erişemedi. Yeniden deneyebilir veya AltTab’dan çıkabilirsiniz.";
+"AltTab couldn’t start." = "AltTab başlatılamadı.";
 "AltTab crashed last time you used it. Sending a crash report will help get the issue fixed" = "AltTab en son kullandığınızda çöktü. Bir çökme raporu göndermek sorunun düzeltilmesine yardımcı olacaktır";
 "AltTab is ready" = "AltTab hazır";
 "AltTab is running without Screen Recording permissions. %@ won’t show." = "AltTab, Ekran Kaydı izinleri olmadan çalışıyor. %@ gösterilmeyecek.";
 "AltTab preferences file is a symlink. macOS doesn’t support symlink for preferences. Please use a valid file instead of a symlink here:" = "AltTab tercih dosyası bir sembolik bağlantı. macOS, tercihler için sembolik bağlantıları desteklemez. Lütfen burada sembolik bağlantı yerine geçerli bir dosya kullanın:";
 "AltTab preferences file isn’t writable by your account. Please fix ownership and permissions of the file here:" = "AltTab tercih dosyası hesabın tarafından yazılamıyor. Lütfen burada dosyanın sahibini ve izinlerini düzeltin:";
 "AltTab Pro" = "AltTab Pro";
+"AltTab Pro is still here" = "AltTab Pro hâlâ burada";
 "AltTab requires some permissions" = "AltTab'in bazı izinlere ihtiyacı var";
 "AltTab requires this permission to focus windows for you." = "AltTab'in pencereleri sizin için öne getirmesi için bu izin gerekir.";
 "AltTab requires this permission to show you pictures of each window." = "AltTab'in size her pencerenin görüntüsünü göstermesi için bu izin gerekir.";
@@ -87,6 +90,7 @@
 "Crash reports policy" = "Çökme raporları ilkesi";
 "Create GitHub issue" = "GitHub konusu oluştur";
 "Cursor follows focus" = "İmleç odağı izler";
+"Custom App Order" = "Özel uygulama sırası";
 "Customize more…" = "Daha fazla özelleştir…";
 "Dark" = "Karanlık";
 "Dark Mode, live preview, window controls, trackpad gestures, and more" = "Karanlık Mod, canlı önizleme, pencere denetimleri, Trackpad hareketleri ve daha fazlası";
@@ -109,6 +113,7 @@
 "During your trial" = "Deneme süreniz boyunca";
 "e.g. com.example.app" = "örn. com.example.app";
 "e.g. Debug" = "örn. Debug";
+"Edit App Order" = "Uygulama sırasını düzenle";
 "End" = "Son";
 "Enjoy!" = "Keyfini çıkarın!";
 "Enter license key" = "Lisans anahtarını girin";
@@ -189,6 +194,7 @@
 "No Window" = "Pencere Yok";
 "Non-active apps" = "Etkin olmayan uygulamalar";
 "Non-visible Spaces" = "Görünmeyen Alanlar";
+"Not now" = "Şimdi değil";
 "Notes" = "Notlar";
 "Notes — List" = "Notlar — Liste";
 "OK" = "Tamam";
@@ -238,6 +244,7 @@
 "Screen showing AltTab" = "AltTab’ı gösteren ekran";
 "Search" = "Ara";
 "Search — find a window by typing" = "Arama — yazarak bir pencere bul";
+"Search, extra shortcuts and App Icons are a one-time purchase away." = "Arama, ek kısayollar ve Uygulama Simgeleri tek seferlik satın alımla kullanılabilir.";
 "Searches started during your trial: %@" = "Deneme süresinde başlatılan aramalar: %@";
 "See your windows in a compact list" = "Pencerelerinizi kompakt bir listede görün";
 "Select next window" = "Sonraki pencereyi seç";
@@ -309,6 +316,7 @@
 "Trip checklist" = "Gezi listesi";
 "Trip list" = "Gezi listesi";
 "Try a different window style" = "Farklı bir pencere stili deneyin";
+"Try again" = "Yeniden dene";
 "Try all four Pro features." = "Dört Pro özelliğini de deneyin.";
 "Try it right now" = "Hemen deneyin";
 "Unassign existing shortcut and continue" = "Mevcut kısayolun atamasını kaldır ve devam et";
@@ -347,6 +355,7 @@
 "Window Title" = "Pencere Başlığı";
 "Window title contains" = "Pencere başlığı şunu içeriyor";
 "Window title does not contain" = "Pencere başlığı şunu içermiyor";
+"Windows of these apps come first, in this order. Other apps follow, most recently focused first. Every shortcut set to %@ uses this list." = "Bu uygulamaların pencereleri bu sırayla en başta gelir. Diğer uygulamalar, son odaklananlar önce olacak şekilde ardından gelir. “%@” olarak ayarlanan her kısayol bu listeyi kullanır.";
 "Windows under the cursor" = "İmlecin altındaki pencereler";
 "Windows will show as app icons" = "Pencereler uygulama simgeleri olarak gösterilecek";
 "With Pro" = "Pro ile";
@@ -357,20 +366,8 @@
 "You may need to disable some conflicting system gestures" = "Çakışan bazı sistem hareketlerini devre dışı bırakmanız gerekebilir";
 "You reached for AltTab Pro this week" = "Bu hafta AltTab Pro'ya ihtiyaç duydunuz";
 "You're running v%1$@. v%2$@ is available. The bug you're seeing may already be fixed — please update first and check before reporting." = "v%1$@ sürümünü çalıştırıyorsunuz. v%2$@ mevcut. Gördüğünüz hata zaten düzeltilmiş olabilir — bildirmeden önce lütfen güncelleyip denetleyin.";
+"You've used AltTab %@ times over the last %d months." = "Son %2$d ayda AltTab’ı %1$@ kez kullandınız.";
 "Your AltTab Pro trial has ended" = "AltTab Pro deneme süreniz sona erdi";
 "Your feedback will be submitted as a public GitHub issue." = "Geri bildiriminiz herkese açık bir GitHub konusu olarak gönderilecek.";
 "Your Pro trial starts when AltTab is ready" = "Pro denemeniz AltTab hazır olduğunda başlar";
 "Your settings reset every time AltTab restarts." = "Ayarların her AltTab yeniden başlatıldığında sıfırlanıyor.";
-
-/* Startup recovery */
-"AltTab couldn’t start." = "AltTab başlatılamadı.";
-
-/* Startup recovery */
-"AltTab couldn’t access the keyboard or mouse. You can try again or quit AltTab." = "AltTab klavyeye veya fareye erişemedi. Yeniden deneyebilir veya AltTab’dan çıkabilirsiniz.";
-
-/* Startup recovery */
-"Try again" = "Yeniden dene";
-"AltTab Pro is still here" = "AltTab Pro hâlâ burada";
-"Not now" = "Şimdi değil";
-"Search, extra shortcuts and App Icons are a one-time purchase away." = "Arama, ek kısayollar ve Uygulama Simgeleri tek seferlik satın alımla kullanılabilir.";
-"You've used AltTab %@ times over the last %d months." = "Son %2$d ayda AltTab’ı %1$@ kez kullandınız.";

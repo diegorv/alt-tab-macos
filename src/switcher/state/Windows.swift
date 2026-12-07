@@ -495,6 +495,7 @@ class Windows {
         let hiddenAtEnd = Preferences.showHiddenWindows(shortcutIndex) == .showAtTheEnd
         let minimizedAtEnd = Preferences.showMinimizedWindows(shortcutIndex) == .showAtTheEnd
         let sortType = orderSortType(Preferences.windowOrder(shortcutIndex))
+        let appRanks = sortType == .customAppOrder ? WindowOrderResolver.appRanks(Preferences.customAppOrder) : [:]
         // Precompute each window's ordering facts once (O(n) Search calls), then sort on the snapshots.
         let facts = Dictionary(uniqueKeysWithValues: list.map { (ObjectIdentifier($0), orderWindow($0, query, searchActive)) })
         list.sort {
@@ -504,7 +505,8 @@ class Windows {
                 windowlessAtEnd: windowlessAtEnd,
                 hiddenAtEnd: hiddenAtEnd,
                 minimizedAtEnd: minimizedAtEnd,
-                sortType: sortType)
+                sortType: sortType,
+                appRanks: appRanks)
         }
     }
 
@@ -522,6 +524,7 @@ class Windows {
             case .recentlyCreated: return .recentlyCreated
             case .alphabetical: return .alphabetical
             case .space: return .space
+            case .customAppOrder: return .customAppOrder
         }
     }
 

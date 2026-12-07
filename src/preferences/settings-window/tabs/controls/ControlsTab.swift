@@ -29,6 +29,7 @@ class ControlsTab {
 
     static var shortcutsWhenActiveSheet: ShortcutsWhenActiveSheet!
     static var additionalControlsSheet: AdditionalControlsSheet!
+    static var customAppOrderSheet: CustomAppOrderSheet!
 
     /// Map from a tab-segment `NSSegmentedControl` (Filtering / Appearance / Ordering) to the
     /// per-segment list of searchable strings. Consulted by
@@ -152,6 +153,7 @@ class ControlsTab {
         NotificationCenter.default.removeObserver(&shortcutRowsScrollObserver)
         shortcutsWhenActiveSheet = nil
         additionalControlsSheet = nil
+        customAppOrderSheet = nil
         arrowKeysCheckbox = nil
         vimKeysCheckbox = nil
         shortcutControls.removeAll()
@@ -717,6 +719,12 @@ class ControlsTab {
     @objc static func showAdditionalControlsSettings() {
         if additionalControlsSheet == nil { additionalControlsSheet = AdditionalControlsSheet() }
         SettingsWindow.shared.beginSheetWithSearchHighlight(additionalControlsSheet)
+    }
+
+    @objc static func showCustomAppOrderSheet() {
+        if customAppOrderSheet == nil { customAppOrderSheet = CustomAppOrderSheet() }
+        customAppOrderSheet.reload()
+        SettingsWindow.shared.beginSheetWithSearchHighlight(customAppOrderSheet)
     }
 
     private static func addShortcut(_ triggerPhase: ShortcutTriggerPhase, _ scope: ShortcutScope, _ shortcut: Shortcut, _ controlId: String, _ index: Int?) {

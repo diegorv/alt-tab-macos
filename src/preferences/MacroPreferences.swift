@@ -157,6 +157,7 @@ enum WindowOrderPreference: CaseIterable, MacroPreference {
     case recentlyCreated
     case alphabetical
     case space
+    case customAppOrder
 
     var localizedString: LocalizedString {
         switch self {
@@ -164,6 +165,7 @@ enum WindowOrderPreference: CaseIterable, MacroPreference {
             case .recentlyCreated: return NSLocalizedString("Recently Created First", comment: "")
             case .alphabetical: return NSLocalizedString("Alphabetical Order", comment: "")
             case .space: return NSLocalizedString("Space Order", comment: "")
+            case .customAppOrder: return NSLocalizedString("Custom App Order", comment: "")
         }
     }
 }

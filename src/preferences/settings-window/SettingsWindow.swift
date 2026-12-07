@@ -1039,6 +1039,9 @@ class SettingsWindow: NSWindow {
     }
 
     private func collectSheetHighlightTargets(_ root: NSView, _ targets: inout [SettingsSearchHighlightTarget]) {
+        // Targets are cached per sheet on first show (`highlightTargets(for:)`), but a sheet's
+        // `SidebarListRow`s are rebuilt and relabelled while it lives, so they would become stale targets.
+        if root is SidebarListRow { return }
         if let textField = root as? NSTextField {
             if let target = SettingsSearchHighlight.highlightTarget(textField) {
                 targets.append(target)

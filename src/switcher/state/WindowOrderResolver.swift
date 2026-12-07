@@ -2,7 +2,7 @@ import Foundation
 
 /// Decides the display order of windows in the switcher. When a search query is active, ranks by
 /// match-then-relevance; otherwise applies the user's chosen order (recently-focused / recently-created
-/// / alphabetical / by-space), after pushing any "show at the end" buckets (windowless / hidden /
+/// / alphabetical / by-space / custom app order), after pushing any "show at the end" buckets (windowless / hidden /
 /// minimized) to the back, with a stable `lastFocusOrder` tiebreak. Pure kernel.
 ///
 /// `OrderWindow` bundles the canonical `WindowState` + `ApplicationState` for a window with its
@@ -10,7 +10,7 @@ import Foundation
 /// keep because `OrderWindow`s are precomputed once per window and read repeatedly during sort.
 /// The other config knobs are plain labeled params with defaults.
 
-enum OrderSortType: Equatable { case recentlyFocused, recentlyCreated, alphabetical, space }
+enum OrderSortType: Equatable { case recentlyFocused, recentlyCreated, alphabetical, space, customAppOrder }
 
 /// A window's data + its app's data + its (query-dependent) search rank, for ordering.
 struct OrderWindow: Equatable {
@@ -56,7 +56,8 @@ enum WindowOrderResolver {
                                 windowlessAtEnd: Bool = false,   // showWindowlessApps == .showAtTheEnd
                                 hiddenAtEnd: Bool = false,       // showHiddenWindows == .showAtTheEnd
                                 minimizedAtEnd: Bool = false,    // showMinimizedWindows == .showAtTheEnd
-                                sortType: OrderSortType = .recentlyFocused) -> Bool {
+                                sortType: OrderSortType = .recentlyFocused,
+                                appRanks: [String: Int] = [:]) -> Bool {  // see `appRanks(_:)`
         if searchActive {
             if a.searchMatches != b.searchMatches { return a.searchMatches }
             if a.searchRelevance != b.searchRelevance { return a.searchRelevance > b.searchRelevance }
@@ -70,6 +71,9 @@ enum WindowOrderResolver {
         if sortType == .recentlyFocused { return a.state.lastFocusOrder < b.state.lastFocusOrder }
         if sortType == .recentlyCreated { return b.state.creationOrder < a.state.creationOrder }
         var order = ComparisonResult.orderedSame
+        if sortType == .customAppOrder {
+            order = intOrder(appRank(a, appRanks), appRank(b, appRanks))
+        }
         if sortType == .alphabetical {
             order = compareByAppNameThenTitle(a, b)
         }
@@ -95,6 +99,15 @@ enum WindowOrderResolver {
             order = intOrder(a.state.lastFocusOrder, b.state.lastFocusOrder)
         }
         return order == .orderedAscending
+    }
+
+    /// Position of each bundle identifier in the user's custom app order.
+    static func appRanks(_ bundleIds: [String]) -> [String: Int] {
+        Dictionary(bundleIds.enumerated().map { ($1, $0) }, uniquingKeysWith: min)
+    }
+
+    private static func appRank(_ w: OrderWindow, _ ranks: [String: Int]) -> Int {
+        w.app.bundleIdentifier.flatMap { ranks[$0] } ?? .max
     }
 
     static func compareByAppNameThenTitle(_ a: OrderWindow, _ b: OrderWindow) -> ComparisonResult {

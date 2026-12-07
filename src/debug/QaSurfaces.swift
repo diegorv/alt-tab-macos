@@ -268,6 +268,7 @@ enum QaSurfaces {
             ("animations", { AppearanceTab.showAnimationsSheet() }),
             ("shortcuts-when-active", { ControlsTab.showShortcutsSettings() }),
             ("additional-controls", { ControlsTab.showAdditionalControlsSettings() }),
+            ("custom-app-order", { ControlsTab.showCustomAppOrderSheet() }),
         ]
         return sheets.map { name, show in
             Surface(id: "sheet.\(name)", licenses: nil, inSettings: true) {

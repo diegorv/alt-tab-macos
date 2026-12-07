@@ -358,11 +358,13 @@ final class OrderingPane {
     private static let labelGroupApps = NSLocalizedString("Group apps", comment: "")
     private static let labelGroupTabs = NSLocalizedString("Group tabs", comment: "")
     private static let labelWindowOrder = NSLocalizedString("Order windows by", comment: "")
+    private static let labelEditAppOrder = NSLocalizedString("Edit App Order", comment: "") + "…"
 
     /// See `FilteringPane.searchableStrings`.
     static let searchableStrings: [String] = [
-        labelGroupApps, labelGroupTabs, labelWindowOrder,
-    ] + GroupAppsPreference.allCases.map { $0.localizedString }
+        labelGroupApps, labelGroupTabs, labelWindowOrder, labelEditAppOrder,
+    ] + CustomAppOrderSheet.searchableStrings
+      + GroupAppsPreference.allCases.map { $0.localizedString }
       + GroupTabsPreference.allCases.map { $0.localizedString }
       + WindowOrderPreference.allCases.map { $0.localizedString }
 
@@ -380,6 +382,8 @@ final class OrderingPane {
         table.addRow(TableGroupView.Row(leftTitle: Self.labelGroupApps, rightViews: [showAppsOrWindows]))
         table.addRow(TableGroupView.Row(leftTitle: Self.labelGroupTabs, rightViews: [showTabsAsWindows]))
         table.addRow(TableGroupView.Row(leftTitle: Self.labelWindowOrder, rightViews: [windowOrder]))
+        let editAppOrder = NSButton(title: Self.labelEditAppOrder, target: ControlsTab.self, action: #selector(ControlsTab.showCustomAppOrderSheet))
+        table.addRow(rightViews: editAppOrder)
         view = table
     }
 
