@@ -76,8 +76,8 @@ enum SearchModeResolver {
     }
 
     /// Key routing while the search field is being edited. IME/menu come first so composing
-    /// keystrokes are never stolen; then arrows drive selection, Tab is swallowed, a matched
-    /// when-active shortcut goes to the shortcut pipeline, and everything else (typed text,
+    /// keystrokes are never stolen; then arrows drive selection, a matched
+    /// when-active shortcut goes to the shortcut pipeline, an unbound Tab is swallowed, and everything else (typed text,
     /// cmd+A/C/V/X) goes to the NSSearchField. Defaults express "no signal" so callers only spell
     /// out the facts that are true for this key-down.
     static func routeKey(hasMarkedText: Bool = false,    // IME composing
@@ -87,8 +87,8 @@ enum SearchModeResolver {
                          matchesShortcut: Bool = false) -> SearchKeyDecision {
         if hasMarkedText || isMenuOpen { return .passToField }
         if let arrow { return .cycleSelection(arrow) }
-        if isTab { return .handled }
         if matchesShortcut { return .passToShortcuts }
+        if isTab { return .handled }
         return .passToField
     }
 

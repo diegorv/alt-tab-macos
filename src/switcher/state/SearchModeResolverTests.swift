@@ -104,6 +104,11 @@ final class SearchModeResolverTests: XCTestCase {
         XCTAssertEqual(SearchModeResolver.routeKey(matchesShortcut: true), .passToShortcuts)
     }
 
+    func testKeyTabBoundToShortcutPassesToShortcuts() {
+        // Tab bound to a when-active shortcut (e.g. previousWindow = ⇥) runs it instead of being swallowed.
+        XCTAssertEqual(SearchModeResolver.routeKey(isTab: true, matchesShortcut: true), .passToShortcuts)
+    }
+
     func testKeyArrowWinsOverMatchingShortcut() {
         // If an arrow is also bound as a shortcut, the arrow (navigation) branch takes precedence.
         XCTAssertEqual(SearchModeResolver.routeKey(arrow: .left, matchesShortcut: true), .cycleSelection(.left))
